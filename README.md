@@ -28,5 +28,5 @@ Changes travel about once a minute, and ten seconds after you edit.
 - Do not install plugins from other authors on a computer that is in a team:
   any installed plugin can read what this one can.
 
-Design: `docs/superpowers/specs/2026-09-29-notible-teams-prototype-design.md`
+Design: `2026-09-29-notible-teams-prototype-design.md` (internal, not published)
 in the Notible repository.
