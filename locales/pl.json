@@ -1,5 +1,6 @@
 {
   "strings": {
+    "Test version: share a project with a few people through the Notible Teams server. It is encrypted on your computer before it leaves.": "Wersja testowa. Udostępnij projekt kilku osobom przez serwer Notible Teams. Projekt jest szyfrowany na Twoim komputerze przed wysłaniem.",
     "This is not a Notible Teams invite code.": "To nie jest kod zaproszenia Notible Teams.",
     "The invite code is incomplete. Copy the whole code again.": "Kod zaproszenia jest niepełny. Skopiuj cały kod jeszcze raz.",
     "Your Teams session ended. Sign in again.": "Sesja Teams wygasła. Zaloguj się ponownie.",

@@ -854,7 +854,12 @@ function mountPanel(teams, container) {
     return body;
   };
 
+  let projectPicker;
+  let generation = 0;
   const render = async () => {
+    const current = ++generation;
+    projectPicker?.dispose();
+    projectPicker = undefined;
     rows.replaceChildren();
     if (!teams.signedIn()) {
       nowRow.replaceChildren(signIn);
@@ -905,13 +910,20 @@ function mountPanel(teams, container) {
 
     // Share a project.
     const sharedRoots = new Set((me?.spaces ?? []).map((s) => s.rootId));
+    if (current !== generation) return;
     const projects = snapshot.objects.filter((o) => o.type === "project" && !o.trashed_at && !sharedRoots.has(o.id));
     const shareBody = row("share", t("Share a project"), projects.length ? "" : t("No projects yet"));
     if (projects.length) {
-      const select = element("select", {}, projects.map((p) => element("option", { value: p.id, textContent: p.title || t("Untitled") })));
+      const select = element("div");
+      let projectId = projects[0].id;
+      projectPicker = teams.context.ui.mountSelect(select, {
+        ariaLabel: t("Share"), value: projectId,
+        options: projects.map(p => ({ value: p.id, label: p.title || t("Untitled") })),
+        onChange: value => { projectId = value; },
+      });
       const share = element("button", { type: "button", className: "nteams-primary", textContent: t("Share") });
       share.onclick = () => act(async () => {
-        await teams.share(select.value);
+        await teams.share(projectId);
         await teams.run();
         openRows.add("share");
         render();
@@ -950,7 +962,7 @@ function mountPanel(teams, container) {
   const stop = teams.onStatus(paint);
   render();
   container.append(root);
-  return { dispose: () => { stop(); root.remove(); } };
+  return { dispose: () => { generation++; projectPicker?.dispose(); stop(); root.remove(); } };
 }
 
 // ------------------------------------------------------------------- plugin
@@ -959,7 +971,7 @@ export default {
   manifest: {
     id: "notible.teams",
     name: "Notible Teams",
-    version: "0.1.5",
+    version: "0.1.6",
     apiVersion: "1.21",
     description: "Test version: share a project with a few people through the Notible Teams server. It is encrypted on your computer before it leaves.",
     author: "Notible",
